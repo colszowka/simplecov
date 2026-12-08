@@ -218,6 +218,14 @@ RSpec.describe SimpleCov::CLI::Dotfile, mutant_expression: "SimpleCov::CLI::Dotf
       end
     end
 
+    it "leaves out the host process's own store" do
+      with_configured(:production_coverage, "/host.json") do
+        in_project("# configuration that names no production store\n") do
+          expect(described_class.production_coverage).to be_nil
+        end
+      end
+    end
+
     it "restores the host process's own setting, whatever the dotfile did to it" do
       with_configured(:production_coverage, "/host.json") do
         in_project(%(SimpleCov.production_coverage "/clobbered.json"\n)) { described_class.production_coverage }

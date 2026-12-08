@@ -75,6 +75,7 @@ module SimpleCov
 
       def read_production_coverage_from(dotfile)
         snapshot = SimpleCov.instance_variable_get(:@production_coverage) #: String?
+        SimpleCov.instance_variable_set(:@production_coverage, nil)
         load_with_start_neutered(dotfile)
         SimpleCov.production_coverage
       ensure
